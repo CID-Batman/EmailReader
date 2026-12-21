@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    
+</head>
+<body>
+
+<header>
+    
+    
+        
+   
+  
+    {% if user.is_authenticated  %}
+
+            <div class='dropdown-content'>
+                <a href='logout'>logout</a>
+                <p>You are signed in as {{user.email}}</p>
+            </div>
+        
+    {% else %}
+       <a href="{% provider_login_url 'google %'}?next=/dashboard.html">Login with Google</a>
+    {% endif %}
+</header>
+
+</body>
+</html>
