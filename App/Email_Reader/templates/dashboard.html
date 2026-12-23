@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -20,24 +21,243 @@
         .sender {
             color: #555;
         }
+
+        /* From Uiverse.io by Cksunandh */ 
+.custom-radio-group {
+  --transDur: 0.3s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1em;
+}
+
+.custom-radio-group form {
+  display: flex;
+  gap: 0.1em;
+  max-width: 20em;
+  margin: auto;
+  padding: 0 1em;
+}
+
+.custom-radio-group .radio-label {
+  width: 100px;
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.custom-radio-group .radio-input {
+  background-image: linear-gradient(
+    #ffffff 33%,
+    #414751 58%,
+    #837b52,
+    #c5baa1,
+    #c3adaa
+  );
+  border-radius: 0;
+  box-shadow:
+    0.1em 0 0 #2726267f inset,
+    -0.1em 0 0 #27262600 inset,
+    0 0.1em 0 #afa490 inset,
+    0 -0.1em 0 #ffffff3f,
+    0 0.2em 0.5em #0000007f,
+    0 -0.1em 0 #926086 inset,
+    -0.1em -0.2em 0 #ffffff7f inset;
+  cursor: pointer;
+  display: block;
+  margin-top: 0.5em; /* Switched from margin-bottom to create space below the <a> */
+  width: 100%;
+  height: 0.8em;
+  transition: box-shadow var(--transDur) ease-in-out;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.custom-radio-group .radio-input:checked {
+  background-image: linear-gradient(
+    #ffffff 33%,
+    #414751 58%,
+    #827a7b,
+    #c0b6ac,
+    #c3adaa
+  );
+  box-shadow:
+    0.1em 0 0 #272626af inset,
+    -0.1em 0 0 #272626 inset,
+    0 0.1em 0 #847a62 inset,
+    0 -0.1em 0 #ffffff3f,
+    0 0.1em 0 #ffffff7f,
+    0 -0.1em 0 #722257 inset,
+    -0.1em -0.2em 0 #ffffff7f inset;
+}
+
+.custom-radio-group .radio-input:checked + a {
+  opacity: 1;
+}
+
+.custom-radio-group .radio-input:focus {
+  outline: transparent;
+}
+
+.custom-radio-group .radio-input + a {
+  opacity: 0.65;
+  text-decoration: none;
+  color: inherit;
+  transition: opacity var(--transDur) ease-in-out;
+}
+
+/* First and last input specific styles */
+.custom-radio-group .radio-label:first-child .radio-input {
+  border-radius: 0.4em 0 0 0.4em;
+}
+
+.custom-radio-group .radio-label:last-child .radio-input {
+  border-radius: 0 0.4em 0.4em 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .custom-radio-group .radio-input {
+    background-image: linear-gradient(
+      #ffffff 33%,
+      #414751 58%,
+      #837b52,
+      #c5baa1,
+      #c3adaa
+    );
+    box-shadow:
+      0.1em 0 0 #2726267f inset,
+      -0.1em 0 0 #27262600 inset,
+      0 0.1em 0 #afa490 inset,
+      0 -0.1em 0 #0000001f,
+      0 0.2em 0.5em #0000007f,
+      0 -0.1em 0 #926086 inset,
+      -0.1em -0.2em 0 #ffffff7f inset;
+  }
+
+  .custom-radio-group .radio-input:checked {
+    background-image: linear-gradient(
+      #ffffff 33%,
+      #414751 58%,
+      #827a7b,
+      #c0b6ac,
+      #c3adaa
+    );
+  }
+}
+
+body{
+    background-color: #e8e8e8;
+}
+
+a,p,input,button{
+    color: white;
+}
+
+h2{
+    color: whitesmoke;
+}
+
+h5{
+    color: snow;
+}
+button:hover{
+    background-color: red;
+    border: 0px black solid;
+    cursor: pointer;
+    size: 1px;
+    transform: scale(1.05); /* Grows by 5% */
+}
+button{
+    background-color: red;
+    border: 0px black solid;
+     transition: transform 0.2s ease-in-out;
+}
     </style>
 </head>
 <body>
+
 <h1>Fetched Emails</h1>
 
+<div style="max-height: 800px; /* Triggers scroll once content exceeds this height */
+  overflow-y: auto;  /* Shows vertical scrollbar ONLY when needed */">
 {% if emails %}
     {% for email in emails %}
-        <div class="email">
-            <div class="subject">{{ email.subject }}</div>
-            <div class="sender">From: {{ email.sender }}</div>
-            <a href="{{ email.gmail_url }}" target="_blank">
-                 Open email in Gmail
-          </a>
+        <div class="email" style="background-color: #272737; ">
+
+            <div class="subject"><h2>{{ email.subject }}</h2></div>
+            <div class="sender"><h5>From: {{ email.sender }}</h5></div>
+           
+            {% if email.attachment %}
+                <a href="{% url 'view_pdf' email.id %}" target="_blank" style="color: green;">
+                    View PDF
+                </a>
+                <br>
+            {% endif %}
+                <br>
+            <form action="{% url 'button_click' %}" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="gmail_id" value="{{ email.gmail_id }}">
+                <button type="submit">Remove</button>
+            </form>
+            <br>
+            <a href="{{ email.gmail_url }}" target="_blank" style="color: blueviolet;">
+                Open email in Gmail
+            </a>
+
             <p>{{ email.snippet }}</p>
+
         </div>
     {% endfor %}
 {% else %}
     <p>No emails found.</p>
 {% endif %}
+
+</div>
+
+
+<div style="position: relative; float: right;">
+    <form action="{% url 'add_query' %}" method="post">
+        {% csrf_token %}
+
+        <input type="text" name="subject" placeholder="Email subject">
+        <input type="email" name="sender" placeholder="Sender email">
+
+        <button type="submit">Add query</button>
+    </form>
+</div>
+
+
+<form action="{% url 'fetch_emails' %}" method="post">
+    {% csrf_token %}
+    <button type="submit">Fetch Emails</button>
+</form>
+
+
+<div class="custom-radio-group">
+  <form>
+    <label class="radio-label">
+      <input
+        type="radio"
+        name="band"
+        value="am"
+        checked=""
+        class="radio-input"
+      />
+      <a href="/">Back</a>
+    </label>
+    <label class="radio-label">
+      <input type="radio" name="band" value="fm" class="radio-input" />
+      <a href="/dashboard/">Dashboard</a>
+    </label>
+  </form>
+</div>
+
+
+
 </body>
 </html>

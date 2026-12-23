@@ -18,7 +18,7 @@ EmailReader is a Django-based web application designed to help users manage and 
 
 ## Status
 
-🚧 Currently under development.
+🚧 I think its finnished(for now!)
 
 ## License
 Use the program as you like.

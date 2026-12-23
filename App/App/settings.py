@@ -85,6 +85,9 @@ google_provider = {
         "AUTH_PARAMS": {"access_type": "online"}
 }
 
+
+SOCIALACCOUNT_STORE_TOKENS = True
+
 SOCIALACCOUNT_PROVIDERS = {
     "google": {
         "APP": {
